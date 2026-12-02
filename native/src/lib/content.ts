@@ -380,7 +380,7 @@ export const PAGES: Record<string, Page> = {
             icon: 'file-text',
             title: 'Your Reports',
             points: [
-              'The counts, two live photos, and where each was taken.',
+              'The counts, two live photos, and where and when each was taken.',
             ],
           },
           {
@@ -406,8 +406,8 @@ export const PAGES: Record<string, Page> = {
         tone: 'public',
         title: 'Public, by Design',
         items: [
-          'Your counts, photos and their locations — on a tamper-evident ledger, never edited or deleted. That permanence is what makes them worth anything.',
-          'Tied to an anonymous observer ID, never to you.',
+          'Your counts, the result-sheet photo, and where and when each photo was taken — on a tamper-evident ledger, never edited or deleted. That permanence is what makes them worth anything.',
+          'Tied to an anonymous observer ID, never to your name or number.',
           'Incident media appears only after human review.',
         ],
       },
@@ -418,6 +418,7 @@ export const PAGES: Record<string, Page> = {
         items: [
           'Your actual number — only the hash exists.',
           'Your identity — no report is linked to your name or number.',
+          'Your surroundings photo — never shown publicly, and deleted two years after the election.',
           'One-time codes — they expire in minutes and are deleted on use.',
         ],
       },

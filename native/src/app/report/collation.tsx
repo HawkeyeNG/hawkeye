@@ -827,6 +827,9 @@ export default function ReportCollation() {
                 </View>
               ))}
             </View>
+            {/* WHAT GOES PUBLIC, listed (SWB ethics review, 27 Nov 2026). Mirrors
+                app/collation.html and result.tsx. */}
+            <Text className="pb-2 text-xs text-muted">{i18nT('n.app.report.collation.once-signed-public-and-permanent')}</Text>
           </ScrollView>
         ) : null}
 

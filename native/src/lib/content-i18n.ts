@@ -5,7 +5,7 @@
  * scripts/i18n/build_native_content_i18n.mjs.
  *
  * KEYED BY THE ENGLISH STRING. content.ts is a nested typed content tree with
- * 205 prose strings buried at every depth; threading a key beside each of
+ * 206 prose strings buried at every depth; threading a key beside each of
  * them would mean touching every line of a file whose whole value is that it
  * reads as prose. This corpus is closed and authored in one voice, so "the same
  * sentence gets the same translation" is the right outcome rather than a
@@ -165,13 +165,13 @@ export const CONTENT_I18N: Record<string, Record<string, string>> = {
     "The Machinery": "Na’urar Aiki",
     "The Rules": "Ka’idojin",
     "The chat ID only, so the bot can reach you.": "ID ɗin hira kaɗai, don bot ɗin ya iya isa gare ka.",
-    "The counts, two live photos, and where each was taken.": "Ƙidayar, hotuna biyu da aka ɗauka kai tsaye, da inda aka ɗauki kowanne.",
+    "The counts, two live photos, and where and when each was taken.": "Ƙidayar, hotuna biyu da aka ɗauka kai tsaye, da inda da lokacin da aka ɗauki kowanne.",
     "The leaderboard rolls verified units up per race, with grey regions still awaiting reports.": "Jerin gwarzaye yana tattara rumfunan da aka tabbatar bisa ga kowane zaɓe, tare da yankunan launin toka wadanda ake jiran rahoto daga gare su.",
     "The one-way hash of your number, kept so a deleted identity can't be reused to file duplicate reports. Re-registering the same number restores your original observer ID.": "Hash na hanya ɗaya na lambarka, wanda ake ajiyewa domin kada a iya sake amfani da bayanan mai lura da aka share wajen aika rahotanni da aka maimaita. Sake yin rijista da lambar guda ɗaya yana dawo da ID ɗinka na mai lura na asali.",
     "The practice run walks the exact steps — photos, counts, review, submit — without publishing anything.": "Gwajin atisaye yana bi ta matakan daidai — hotuna, ƙirge-ƙirge, dubawa, aikawa — ba tare da buga komai ba.",
     "The typed counts are cross-checked against the digits machine-read from the sheet photograph itself.": "Ana duba ƙirge-ƙirgen da aka shigar da lambobin da na’ura ta karanta daga hoton takardar kanta.",
     "These terms are governed by the laws of the Federal Republic of Nigeria.": "Dokokin Jamhuriyar Tarayyar Najeriya ne ke tafiyar da waɗannan sharuɗɗa.",
-    "Tied to an anonymous observer ID, never to you.": "An haɗa shi da ID ɗin mai lura da ba a san mai shi ba, ba a taɓa haɗa shi da kai.",
+    "Tied to an anonymous observer ID, never to your name or number.": "An haɗa su da ID na mai lura maras suna; ba za a taɓa haɗa su da sunanka ko lambarka ba.",
     "To the maximum extent permitted by law, Hawkeye and its operators are not liable for any indirect, incidental, or consequential damages arising from your use of, or inability to use, the service, or from reliance on any crowd-reported data.": "Gwargwadon iyakar da doka ta yarda, Hawkeye da masu gudanar da ita ba su da alhakin wata illa ta kaikaice, ta haɗari, ko ta sakamako, wadda ta taso daga amfaninka da hidimar, ko rashin iya amfani da ita, ko daga dogaro da duk wani bayani da jama'a suka kai rahotonsa.",
     "Troubleshooting": "Warware Matsaloli",
     "Trust, earned by agreement": "Aminci, da ake samu ta yarjejeniya",
@@ -219,9 +219,10 @@ export const CONTENT_I18N: Record<string, Record<string, string>> = {
     "Your Telegram Link": "Haɗin Telegram ɗinka",
     "Your actual number — only the hash exists.": "Lambarka ta ainihi — hash ɗin kaɗai ne yake nan.",
     "Your counts, photos and their locations go onto a public, tamper-evident ledger and, by design, cannot be edited or deleted — that permanence is what makes them trustworthy.": "Ƙidayarka, hotunanka da wuraren da aka ɗauke su suna shiga littafin jama'a mai nuna sauyi, kuma da gangan aka tsara shi haka: ba shi yiwuwa a gyara su ko a share su — wannan dawwama ce ke sa su zama abin dogaro.",
-    "Your counts, photos and their locations — on a tamper-evident ledger, never edited or deleted. That permanence is what makes them worth anything.": "Ƙidayarka, hotunanka da wuraren da aka ɗauke su — a kan littafi mai nuna sauyi, ba a taɓa gyara su ko share su. Wannan dawwama ce ke ba su duk darajar da suke da ita.",
+    "Your counts, the result-sheet photo, and where and when each photo was taken — on a tamper-evident ledger, never edited or deleted. That permanence is what makes them worth anything.": "Ƙidayarka, hoton takardar sakamako, da inda da lokacin da aka ɗauki kowane hoto — a kan littafi mai nuna sauyi; ba za a taɓa gyara su ko share su ba. Wannan dawwama ce ke ba su duk darajar da suke da ita.",
     "Your identity — no report is linked to your name or number.": "Bayananka — ba a haɗa wani rahoto da sunanka ko lambarka.",
-    "Your phone number is never published.": "Ba a taɓa wallafa lambar wayarka."
+    "Your phone number is never published.": "Ba a taɓa wallafa lambar wayarka.",
+    "Your surroundings photo — never shown publicly, and deleted two years after the election.": "Hoton kewayenka — ba za a taɓa nuna shi a bainar jama'a ba, kuma za a goge shi shekaru biyu bayan zaɓen."
   },
   "ig": {
     "A Device Fingerprint": "Akara Mkpịsị Aka Ngwaọrụ",
@@ -372,13 +373,13 @@ export const CONTENT_I18N: Record<string, Record<string, string>> = {
     "The Machinery": "Igwe Ọrụ",
     "The Rules": "Iwu Ndị Ahụ",
     "The chat ID only, so the bot can reach you.": "Naanị chat ID ahụ, ka bot ahụ wee nwee ike iru gị.",
-    "The counts, two live photos, and where each was taken.": "Ọnụọgụgụ ahụ, foto ndụ abụọ, na ebe e sere nke ọ bụla.",
+    "The counts, two live photos, and where and when each was taken.": "Ọnụọgụ ahụ, foto abụọ e sere ozugbo, na ebe na mgbe e sere nke ọ bụla.",
     "The leaderboard rolls verified units up per race, with grey regions still awaiting reports.": "Bọọdụ ndị kacha mma na-achịkọta ebe ndị e nyochara maka asọmpi ọ bụla, ebe mpaghara ntụ ka na-echere akụkọ.",
     "The one-way hash of your number, kept so a deleted identity can't be reused to file duplicate reports. Re-registering the same number restores your original observer ID.": "Hash ụzọ otu nke nọmba gị, nke e chekwara ka a ghara inwe ike iji njirimara e hichapụrụ ahụ ọzọ izipu akụkọ e mepere ugboro abụọ. Ịdebanye aha otu nọmba ahụ ọzọ na-eweghachi ID onye na-ekiri ihe mbụ gị.",
     "The practice run walks the exact steps — photos, counts, review, submit — without publishing anything.": "Ọsọ omume na-agafe kpọmkwem nzọụkwụ ndị ahụ — foto, ọnụọgụ, nyocha, nzipu — n’ebipụtaghị ihe ọ bụla.",
     "The typed counts are cross-checked against the digits machine-read from the sheet photograph itself.": "A na-eji ọnụọgụ e pịnyere tụnyere ọnụọgụ igwe gụrụ site n’onwe foto mpempe ahụ.",
     "These terms are governed by the laws of the Federal Republic of Nigeria.": "Iwu nke Federal Republic of Nigeria na-achị usoro ndị a.",
-    "Tied to an anonymous observer ID, never to you.": "E kekọtara ya na ID onye na-ekiri ihe nke a na-amaghị aha ya, ọ dịghịkwa mgbe e kekọtara ya na gị.",
+    "Tied to an anonymous observer ID, never to your name or number.": "E kekọtara ya na ID onye na-ekiri ihe na-enweghị aha, ọ dịghịkwa mgbe e kekọtara ya n'aha gị ma ọ bụ nọmba gị.",
     "To the maximum extent permitted by law, Hawkeye and its operators are not liable for any indirect, incidental, or consequential damages arising from your use of, or inability to use, the service, or from reliance on any crowd-reported data.": "Ruo n'ókè kachasị nke iwu kwere, Hawkeye na ndị na-arụ ya anaghị ebu ọrụ maka mmebi ọ bụla nke na-abụghị nke kpọmkwem, nke dabere na ya, ma ọ bụ nke sitere na ya, bụ nke sitere n'ojiji gị nke ọrụ ahụ, ma ọ bụ n'enweghị ike gị iji ya, ma ọ bụ n'ịdabere na data ọ bụla ndị ọha kọrọ.",
     "Troubleshooting": "Idozi Nsogbu",
     "Trust, earned by agreement": "Ntụkwasị obi, nke a na-enweta site na nkwekọrịta",
@@ -426,9 +427,10 @@ export const CONTENT_I18N: Record<string, Record<string, string>> = {
     "Your Telegram Link": "Njikọ Telegram Gị",
     "Your actual number — only the hash exists.": "Nọmba gị n'ezie — naanị hash ya dị.",
     "Your counts, photos and their locations go onto a public, tamper-evident ledger and, by design, cannot be edited or deleted — that permanence is what makes them trustworthy.": "Ọnụọgụgụ gị, foto gị na ebe e sere ha na-abanye n'akwụkwọ ndekọ ọha na-egosi mgbanwe; e wuru ya otú a mere na enweghị ike idezi ya ma ọ bụ hichapụ ya — ọ bụ na ọ na-adịgide ruo mgbe ebighị ebi mere e ji atụkwasị ha obi.",
-    "Your counts, photos and their locations — on a tamper-evident ledger, never edited or deleted. That permanence is what makes them worth anything.": "Ọnụọgụgụ gị, foto gị na ebe e sere ha — n'akwụkwọ ndekọ na-egosi mgbanwe, ọ dịghị mgbe a na-edezi ya ma ọ bụ hichapụ ya. Ọ bụ na ọ na-adịgide ruo mgbe ebighị ebi mere o ji baa uru ọ bụla.",
+    "Your counts, the result-sheet photo, and where and when each photo was taken — on a tamper-evident ledger, never edited or deleted. That permanence is what makes them worth anything.": "Ọnụọgụ gị, foto mpempe akwụkwọ nsonaazụ, na ebe na mgbe e sere foto ọ bụla — n'akwụkwọ ndekọ na-egosi mgbanwe ọ bụla e mere na ya; ọ dịghị mgbe a na-edezi ha ma ọ bụ ehichapụ ha. Ọ bụ ịdịgide ahụ na-eme ka ha baa uru ọ bụla.",
     "Your identity — no report is linked to your name or number.": "Njirimara gị — ọ dịghị akụkọ e jikọrọ na aha gị ma ọ bụ nọmba gị.",
-    "Your phone number is never published.": "Ọ dịghị mgbe a na-ebipụta nọmba ekwentị gị."
+    "Your phone number is never published.": "Ọ dịghị mgbe a na-ebipụta nọmba ekwentị gị.",
+    "Your surroundings photo — never shown publicly, and deleted two years after the election.": "Foto gburugburu gị — ọ dịghị mgbe a na-egosi ya n'ihu ọha, a ga-ehichapụkwa ya mgbe afọ abụọ gachara ka ntuli aka gasịrị."
   },
   "yo": {
     "A Device Fingerprint": "Àmì-Ìka Ẹ̀rọ",
@@ -579,13 +581,13 @@ export const CONTENT_I18N: Record<string, Record<string, string>> = {
     "The Machinery": "Ẹ̀rọ Ìṣiṣẹ́",
     "The Rules": "Àwọn Òfin",
     "The chat ID only, so the bot can reach you.": "ID ìjíròrò náà nìkan, kí bọ́ọ̀tì náà lè kàn sí ọ.",
-    "The counts, two live photos, and where each was taken.": "Àwọn ìkà, fọ́tò tààrà méjì, àti ibi tí a ti ya ọ̀kọ̀ọ̀kan wọn.",
+    "The counts, two live photos, and where and when each was taken.": "Iye ìbò, fọ́tò tààrà méjì, àti ibi àti ìgbà tí a ya ọ̀kọ̀ọ̀kan wọn.",
     "The leaderboard rolls verified units up per race, with grey regions still awaiting reports.": "Àkọsílẹ̀ àwọn aṣíwájú ń kó àwọn ibùdó tí a ti ṣàyẹ̀wò jọ fún ìdíje kọ̀ọ̀kan, pẹ̀lú àwọn agbègbè eérú tí wọ́n ṣì ń dúró de ìròyìn.",
     "The one-way hash of your number, kept so a deleted identity can't be reused to file duplicate reports. Re-registering the same number restores your original observer ID.": "Hash ọ̀nà kan ṣoṣo ti nọ́mbà rẹ, tí a pa mọ́ kí ẹnikẹ́ni má bàa lè tún ìdánimọ̀ tí a ti pa rẹ́ lò láti fi ìròyìn àdàkọ ránṣẹ́. Fífi nọ́mbà kan náà forúkọsílẹ̀ lẹ́ẹ̀kan sí i yóò dá ID olùwòran rẹ àkọ́kọ́ padà.",
     "The practice run walks the exact steps — photos, counts, review, submit — without publishing anything.": "Eré àdánwò náà ń tẹ̀lé àwọn ìgbésẹ̀ gan-an — fọ́tò, ìkà, àyẹ̀wò, ìfiránṣẹ́ — láìtẹ ohunkóhun jáde.",
     "The typed counts are cross-checked against the digits machine-read from the sheet photograph itself.": "A ń fi àwọn ìkà tí a tẹ̀ sí i wé àwọn nọ́mbà tí ẹ̀rọ kà láti ara fọ́tò ìwé náà fúnra rẹ̀.",
     "These terms are governed by the laws of the Federal Republic of Nigeria.": "Òfin Orílẹ̀-Èdè Olómìnira Àpapọ̀ Nàìjíríà ni ó ń ṣàkóso àwọn òfin wọ̀nyí.",
-    "Tied to an anonymous observer ID, never to you.": "A ń so ó mọ́ ID olùwòran tí kò ní orúkọ; a kì í so ó mọ́ ìwọ fúnra rẹ láéláé.",
+    "Tied to an anonymous observer ID, never to your name or number.": "A ń so wọ́n mọ́ ID olùwòran tí kò ní orúkọ; a kì í so wọ́n mọ́ orúkọ rẹ tàbí nọ́mbà rẹ láéláé.",
     "To the maximum extent permitted by law, Hawkeye and its operators are not liable for any indirect, incidental, or consequential damages arising from your use of, or inability to use, the service, or from reliance on any crowd-reported data.": "Ní ìwọ̀n tí òfin bá gbà láàyè jùlọ, Hawkeye àti àwọn tí ń ṣàkóso rẹ̀ kò ní ojúṣe fún àdánù àìtààrà, àdánù àìròtẹ́lẹ̀, tàbí àdánù tí ó tẹ̀lé e, tí ó bá jẹ́yọ láti inú lílò iṣẹ́ náà, tàbí àìlè lò ó, tàbí láti inú gbígbẹ́kẹ̀lé dátà èyíkéyìí tí ìjọ ènìyàn jábọ̀.",
     "Troubleshooting": "Ìyanjú Ìṣòro",
     "Trust, earned by agreement": "Ìgbẹ́kẹ̀lé, tí a ń rí gbà nípa ìfohùnṣọ̀kan",
@@ -633,8 +635,9 @@ export const CONTENT_I18N: Record<string, Record<string, string>> = {
     "Your Telegram Link": "Ìsopọ̀ Telegram Rẹ",
     "Your actual number — only the hash exists.": "Nọ́mbà rẹ gan-an — hash nìkan ni ó wà.",
     "Your counts, photos and their locations go onto a public, tamper-evident ledger and, by design, cannot be edited or deleted — that permanence is what makes them trustworthy.": "Àwọn ìkà rẹ, àwọn fọ́tò rẹ àti ibi tí a ti yà wọ́n ń lọ sínú ìwé àkọsílẹ̀ gbangba tí ń fi ìyípadà hàn — bí a ṣe kọ́ ọ nìyí, a kò lè ṣàtúnṣe wọn, a kò sì lè pa wọ́n rẹ́ — ayérayé yẹn ni ó mú kí wọ́n ṣeé gbẹ́kẹ̀lé.",
-    "Your counts, photos and their locations — on a tamper-evident ledger, never edited or deleted. That permanence is what makes them worth anything.": "Àwọn ìkà rẹ, àwọn fọ́tò rẹ àti ibi tí a ti yà wọ́n — lórí ìwé àkọsílẹ̀ tí ń fi ìyípadà hàn; a kì í ṣàtúnṣe wọn, a kì í sì í pa wọ́n rẹ́ láéláé. Ayérayé yẹn ni ó fún wọn ní ìwúlò.",
+    "Your counts, the result-sheet photo, and where and when each photo was taken — on a tamper-evident ledger, never edited or deleted. That permanence is what makes them worth anything.": "Iye ìbò tí o kà, fọ́tò ìwé àbájáde, àti ibi àti ìgbà tí a ya fọ́tò kọ̀ọ̀kan — lórí ìwé àkọsílẹ̀ tí ń fi ìyípadà hàn; a kì í ṣàtúnṣe wọn tàbí pa wọ́n rẹ́ láéláé. Ayérayé yẹn ni ó fún wọn ní ìwúlò.",
     "Your identity — no report is linked to your name or number.": "Ìdánimọ̀ rẹ — a kì í so ìròyìn kankan mọ́ orúkọ rẹ tàbí nọ́mbà rẹ.",
-    "Your phone number is never published.": "A kì í tẹ̀ nọ́mbà fóònù rẹ jáde láéláé."
+    "Your phone number is never published.": "A kì í tẹ̀ nọ́mbà fóònù rẹ jáde láéláé.",
+    "Your surroundings photo — never shown publicly, and deleted two years after the election.": "Fọ́tò àyíká rẹ — a kì í fi í hàn ní gbangba láéláé, a sì ń pa á rẹ́ ní ọdún méjì lẹ́yìn ìdìbò."
   }
 };

@@ -729,9 +729,11 @@
              Filled by paintSubmitFacts() in app.js; hidden until there is
              something to say. -->
         <div id="submit-facts" class="submit-facts" hidden></div>
-        <p data-i18n="observe.signed-on-this-device-and-written" class="hint">Signed on this device and written to the public tamper-evident
-        ledger — it cannot be edited or withdrawn. Its fingerprint is published to the
-        public Rekor transparency log in the next daily anchor.</p>
+        <!-- WHAT GOES PUBLIC, listed (SWB ethics review, 27 Nov 2026): the ledger
+             carries the counts, the sheet photo's bytes and both photos' time and
+             GPS under the observer ID; the surroundings photo's bytes never leave
+             our storage (services/uploadPrivacy.js). Mirrors native result.tsx. -->
+        <p data-i18n="observe.once-signed-this-is-public-and-permanent" class="hint">Once signed, this is public and permanent, under an anonymous observer ID: your counts, the sheet photo, and where and when each photo was taken. The surroundings photo itself stays private.</p>
         <button data-i18n="observe.sign-submit-report" id="btn-submit" disabled>Sign &amp; submit report</button>
         <p id="submit-status" class="status" role="status"></p>
       </div>

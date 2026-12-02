@@ -2725,6 +2725,12 @@ export default function ReportResult() {
                   </View>
                 ))}
             </View>
+            {/* WHAT GOES PUBLIC, listed (SWB ethics review, 27 Nov 2026). In the
+                scroll, not the pinned CTA, so it costs the button no room. The
+                ledger carries the counts, the sheet photo and both photos' time
+                and GPS; the surroundings photo's bytes never leave our storage.
+                Mirrors app/observe.html. */}
+            <Text className="pb-2 text-xs text-muted">{i18nT('n.app.report.result.once-signed-public-and-permanent')}</Text>
             {/* BEHIND A DOT, so the facts above stay on screen.
                 Three sentences of explanation sat between the observer and the
                 Send button — about 60pt on a phone, on the one screen that has

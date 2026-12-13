@@ -10,7 +10,7 @@
 // are network-first below, so they update on their own. Nothing else volatile
 // belongs in LAZY either — if a file can change between deploys, it goes in the
 // network-first branch, not here.
-const CACHE = 'hawkeye-v601';
+const CACHE = 'hawkeye-v602';
 // The offline outbox, so a Background Sync can send queued reports with every
 // tab closed (Chrome/Android) — see outbox.js. Optional: failing to load it
 // must never cost the service worker itself.
@@ -111,6 +111,8 @@ self.addEventListener('fetch', (e) => {
   }
   // ERROR REPORTS (app/monitor.js → Sentry ingest): the same reason as above.
   if (/\.ingest\.de\.sentry\.io$/.test(url.hostname)) return;
+  // GOOGLE'S TAG (app/google-tag.js, two pages only): the same CSP reason.
+  if (url.hostname === 'www.googletagmanager.com' || url.hostname === 'pagead2.googlesyndication.com') return;
   // MAP TILES (app/basemap.js): our PMTiles host and the OpenFreeMap fallback.
   // Same CSP reason as above, and a second one: the basemap is a ~400 MB file
   // read in 16 KB+ ranges, which must never land in this cache (no precache, no

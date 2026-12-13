@@ -266,6 +266,19 @@ gate "not affiliated with"      menu.js "non-affiliation statement"
 gate "unofficial crowd reports" menu.js "figures-are-unofficial statement"
 gate "inecnigeria.org"          menu.js "official source link"
 
+# GOOGLE'S TAG NEVER SHIPS IN AN APP. google-tag.js already refuses to run inside
+# Capacitor; this takes the file and its two includes out, so the promise on the
+# privacy page does not rest on one `if`. (grep + mv, not sed -i: macOS and GNU
+# sed disagree about -i, and both platforms run this script.)
+rm -f "$PUB/google-tag.js"
+for p in index.html stay.html; do
+  grep -v 'google-tag\.js' "$PUB/$p" > "$PUB/$p.tmp" && mv "$PUB/$p.tmp" "$PUB/$p"
+done
+hit=$(grep -rlE "google-tag\.js|googletagmanager\.com" "$PUB" --include='*.html' --include='*.js' 2>/dev/null | grep -v '/sw\.js$' | head -3)
+[ -z "$hit" ] || { echo "GATE_FAIL: Google's tag is still in the app bundle: $hit"; exit 1; }
+[ -s "$PUB/index.html" ] && [ -s "$PUB/stay.html" ] || { echo "GATE_FAIL: index.html or stay.html is empty after the tag was removed"; exit 1; }
+echo "  ok: Google's tag is not in the app bundle"
+
 KB=$(du -sk "$PUB" | cut -f1)
 echo "  packaged web assets: $((KB / 1024)) MB"
 [ "$KB" -gt 15360 ] && { echo "GATE_FAIL: packaged assets ${KB}KB exceed 15MB"; du -ah "$PUB" | sort -rh | head -8; exit 1; }

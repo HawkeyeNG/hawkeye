@@ -221,6 +221,7 @@ test.describe('cache-busting pins', () => {
 // any more fails the test below, so the list cannot quietly grow.
 const OFFLINE_EXEMPT = {
   '/chat.js': 'the support chat (Intercom) needs the network to do anything',
+  '/google-tag.js': "Google's ad tag: its only job is one message to Google, so offline it has nothing to do",
   '/logo-crest.svg': "76 KB: Home's copy is in the app-only welcome (hidden on the web); observe's is on the sign-in pane, and signing in needs the network",
   '/store-play.png': 'a store link, which needs the network; alt="" so a miss draws nothing',
   '/store-apple.svg': 'a store link, which needs the network; alt="" so a miss draws nothing',

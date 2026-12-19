@@ -68,13 +68,16 @@ const browser = await chromium.launch({
   ],
 });
 
-async function visit(url, { init, sw = false, settle = 7000 } = {}) {
+async function visit(url, { init, sw = false, settle = 7000, act } = {}) {
   const ctx = await browser.newContext({ serviceWorkers: sw ? 'allow' : 'block', ignoreHTTPSErrors: true });
   if (init) await ctx.addInitScript(init);
   const google = [];
   const blocked = [];
+  // Links out of the site (app stores, WhatsApp) answer 204, so a click stays on the page.
+  await ctx.route((u) => !/^(hawkeye\.com\.ng|other\.example)$/.test(u.hostname) && !/google|doubleclick/.test(u.hostname), (route) => route.fulfill({ status: 204, body: '' }));
   await ctx.route(/googletagmanager|google\.com|doubleclick|googlesyndication|googleadservices|google-analytics/, async (route) => {
     const u = new URL(route.request().url());
+    if (u.hostname === 'play.google.com') return route.fulfill({ status: 204, body: '' }); // a store link, not the tag
     google.push(u);
     if (u.hostname === 'www.googletagmanager.com') return route.continue();
     return route.fulfill({ status: 204, body: '' });
@@ -86,6 +89,11 @@ async function visit(url, { init, sw = false, settle = 7000 } = {}) {
     await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 60000 });
     google.length = 0;
     await page.reload({ waitUntil: 'load' });
+  }
+  if (act) {
+    await page.waitForFunction(() => window.google_tag_manager, null, { timeout: 30000 });
+    await page.waitForTimeout(2000);
+    await act(page);
   }
   await page.waitForTimeout(settle);
   const out = {
@@ -121,6 +129,40 @@ for (const [p, want] of [['/?ref=SECRETREF&utm_source=x', B], ['/stay.html?ref=S
   const r = await visit(`${B}/`, { sw: true });
   check('returning visitor: the service worker controls the page', r.controlled, true);
   check('returning visitor: the tag still loads and reports', [r.scripts.length, r.messages.length], [1, 1]);
+}
+
+// The privacy page says the tag tells Google the page was OPENED. Google's tag
+// settings can switch on automatic events (scrolling, clicks on links out,
+// forms, in-page navigation), each a further message. Use the page like a
+// visitor would: still exactly one message.
+async function useThePage(page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+    window.scrollTo(0, document.body.scrollHeight);
+  });
+  await page.waitForTimeout(1500);
+  const did = await page.evaluate(() => {
+    const out = [];
+    const field = [...document.querySelectorAll('input:not([type=hidden]), textarea')].find((e) => e.offsetParent);
+    if (field) { field.focus(); field.value = 'test'; field.dispatchEvent(new Event('input', { bubbles: true })); field.dispatchEvent(new Event('change', { bubbles: true })); out.push('field'); }
+    const form = field && field.form;
+    if (form) { form.addEventListener('submit', (e) => e.preventDefault()); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); out.push('form'); }
+    history.pushState({}, '', location.pathname + '?tab=SECRETTAB');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    out.push('history');
+    const link = [...document.querySelectorAll('a[href^="http"]')].find((a) => !/hawkeye\.com\.ng/.test(a.href));
+    if (link) { link.setAttribute('data-hk-out', '1'); out.push('link'); }
+    return out;
+  });
+  if (did.includes('link')) await page.click('a[data-hk-out]', { force: true, noWaitAfter: true }).then(() => did.push('clicked'), () => {});
+  return did;
+}
+for (const p of ['/', '/stay.html']) {
+  let did = [];
+  const r = await visit(B + p, { act: async (page) => { did = await useThePage(page); }, settle: 6000 });
+  check(`${p}: the visit really scrolled, navigated in-page and clicked a link out`, ['history', 'clicked'].every((x) => did.includes(x)), true);
+  check(`${p}: scrolled, clicked out${did.includes('field') ? ', typed' : ''}: still exactly one message`, r.messages.map((u) => `${u.hostname}${u.pathname}`), ['pagead2.googlesyndication.com/ccm/collect']);
+  check(`${p}: and none of it carries the in-page address`, r.messages.some((u) => /SECRETTAB/.test(u.href)), false);
 }
 
 const OFF = {

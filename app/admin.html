@@ -453,6 +453,21 @@
           screenshotted — a 12-character prefix identifies a row without carrying that risk.</p>
         <div id="obs-list"><p data-i18n="index.loading" class="empty">Loading…</p></div>
       </details>
+      <!-- GUEST NUMBERS (services/guestPhones.js): the foreign phones that may
+           sign in. The numbers are typed here and hashed on arrival; the server
+           keeps no copy, so the list below shows groups and dates, never a
+           number. Loads on first open. -->
+      <details id="guest-wrap" style="margin-top:10px">
+        <summary style="cursor:pointer;font-weight:700">Guest Numbers (Outside Nigeria)</summary>
+        <p class="hint">Sign-up takes Nigerian numbers only. A number added here can sign in too, with Telegram or WhatsApp. Guests can practise and look around; they can't file reports and aren't counted as observers.</p>
+        <label for="guest-phones">Numbers, one per line, starting with + and the country code</label>
+        <textarea id="guest-phones" rows="5" style="padding:10px 14px" autocomplete="off" spellcheck="false" placeholder="+1 202 555 0123"></textarea>
+        <label for="guest-label">Group name (not a person's name)</label>
+        <input id="guest-label" type="text" maxlength="40" autocomplete="off" placeholder="SWB" />
+        <button id="guest-add" type="button" style="width:auto">Add Numbers</button>
+        <p id="guest-msg" class="status" role="status"></p>
+        <div id="guest-list" class="meta">Loading…</div>
+      </details>
       <!-- OBSERVER COVERAGE, inside Reach rather than a tab of its own: it is a
            reach figure, and the header strip is pinned to one row
            (admin_header / admin_standalone tests). Loads on first open. -->
@@ -4216,6 +4231,74 @@
     panel.addEventListener('toggle', () => { if (panel.open && !loaded) load(); });
     document.addEventListener('hawkeye-lang', () => paint());
     paint();
+  })();
+  </script>
+  <script>
+  /* GUEST NUMBERS (Reach panel, #guest-wrap) — GET/POST /api/admin/guest-phones.
+   * A number never comes back from the server: a refused line is named by its
+   * position and stays in the box to be corrected; the accepted ones are cleared. */
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const panel = $('guest-wrap');
+    const box = $('guest-phones');
+    if (!panel || !box) return;
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const headers = () => ({ 'x-admin-secret': sessionStorage.getItem('hawkeye_admin') || '', 'content-type': 'application/json' });
+    const WHY = {
+      nigerian: 'is a Nigerian number, so it can already sign up',
+      not_international: 'needs + and the country code',
+      list_full: 'was not added: the list is full',
+    };
+    const say = (text, ok) => { $('guest-msg').textContent = text; $('guest-msg').className = 'status ' + (ok ? 'ok' : 'err'); };
+    let loaded = false;
+
+    function paint(guests) {
+      $('guest-list').innerHTML = guests.length ? '<ul style="list-style:none;padding:0;margin:0">' + guests.map((g) => {
+        const when = new Date(g.addedAt).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+        const state = g.observerId && g.status === 'active' ? 'signed up as observer ' + Number(g.observerId) : 'not signed up yet';
+        return '<li style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0">'
+          + '<span>' + esc(g.label || 'No group') + ' · added ' + esc(when) + ' · ' + state + '</span>'
+          + '<button type="button" class="secondary" style="width:auto;margin:0" data-rm="' + esc(g.id) + '">Remove</button></li>';
+      }).join('') + '</ul>' : 'No guest numbers yet.';
+    }
+    async function load() {
+      try {
+        const r = await fetch('/api/admin/guest-phones', { headers: headers() });
+        if (!r.ok) throw new Error(r.status);
+        paint((await r.json()).guests);
+        loaded = true;
+      } catch { $('guest-list').textContent = 'Could not load the list. Close this and open it again.'; }
+    }
+
+    $('guest-add').addEventListener('click', async () => {
+      const lines = box.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) { say('Enter at least one number.', false); return; }
+      $('guest-add').disabled = true;
+      try {
+        const r = await fetch('/api/admin/guest-phones', { method: 'POST', headers: headers(), body: JSON.stringify({ phones: lines, label: $('guest-label').value }) });
+        const d = await r.json().catch(() => ({}));
+        if (!d.guests) { say('Could not add the numbers (' + (d.error || r.status) + ').', false); return; }
+        paint(d.guests);
+        box.value = d.refused.map((x) => lines[x.line - 1]).join('\n');
+        say([
+          d.added ? d.added + ' added' : '',
+          d.already ? d.already + ' already on the list' : '',
+          ...d.refused.map((x) => lines[x.line - 1] + ' ' + (WHY[x.why] || x.why)),
+        ].filter(Boolean).join('. ') + '.', !d.refused.length);
+      } catch { say('No answer from the server. Try again.', false); } finally { $('guest-add').disabled = false; }
+    });
+    $('guest-list').addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-rm]');
+      if (!b) return;
+      if (!(await window.hkConfirm('Remove this guest? They are signed out and can\'t sign in again.', { ok: 'Remove', danger: true }))) return;
+      b.disabled = true;
+      try {
+        const r = await fetch('/api/admin/guest-phones/remove', { method: 'POST', headers: headers(), body: JSON.stringify({ id: b.dataset.rm }) });
+        const d = await r.json().catch(() => ({}));
+        if (d.guests) { paint(d.guests); say('Removed.', true); } else { b.disabled = false; say('Could not remove it (' + (d.error || r.status) + ').', false); }
+      } catch { b.disabled = false; say('No answer from the server. Try again.', false); }
+    });
+    panel.addEventListener('toggle', () => { if (panel.open && !loaded) load(); });
   })();
   </script>
 <script src="/i18n.js?v=10"></script>

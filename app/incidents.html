@@ -1118,6 +1118,7 @@
         } else {
           $('status').textContent = body.error === 'invalid_kind' ? KIND_REQUIRED()
             : body.error === 'empty_report' ? T('incidents.add-media-or-description', 'Add a photo/video or a description.')
+            : body.error === 'guest_account' && body.hint ? body.hint // a test account: trying again can't help
             : T('incidents.could-not-submit-code', '❌ Could not submit ({v0}) — try again.', { v0: body.error || res.status });
         }
       } catch {

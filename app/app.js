@@ -422,7 +422,7 @@ const ERRORS = {
    English shape as ERRORS: resolved when shown, never at import. */
 const AUTH_ERRORS = {
   invalid_phone: ['auth.err.invalid-phone', 'Enter a Nigerian mobile number, e.g. 08031234567.'],
-  not_a_nigerian_number: ['auth.err.invalid-phone', 'Enter a Nigerian mobile number, e.g. 08031234567.'],
+  not_a_nigerian_number: ['auth.err.foreign-phone', 'A number from outside Nigeria works only if it is on our list. If yours is, check every digit, including the country code (e.g. +1).'],
   account_exists: ['auth.err.account-exists', 'This number is already registered. Sign in with your password, or reset it.'],
   password_login_unavailable: ['auth.err.password-login-unavailable', 'Password sign-in is not available for this number. Sign in with a one-time code, then set a password on your profile. If you deleted your account, signing in this way restores it.'],
   wrong_password: ['auth.err.wrong-password', 'Wrong password. Forgot it? Sign in with a one-time code to reset it.'],
@@ -445,12 +445,33 @@ const errorText = (code) => {
   const e = ERRORS[code] || AUTH_ERRORS[code];
   return e ? T(e[0], e[1]) : null;
 };
+/* A NUMBER FROM OUTSIDE NIGERIA was told to "Enter a Nigerian mobile number",
+   even one the owner had added to the guest list and the reader had mistyped by
+   a digit (2026-12-23). Told apart by its form only, so nothing here says
+   whether a number is on that list. Twin of native lib/foreign-number.ts. */
+function looksForeign(raw) {
+  const s = String(raw == null ? '' : raw).replace(/[^\d+]/g, '');
+  if (/^(\+|00)[1-9]/.test(s)) return !/^(\+|00)234/.test(s);
+  return s.length >= 10 && !/^(0|234)/.test(s) && !/^[789]\d{9}$/.test(s);
+}
+/* `via`: 'call' and 'org' only ever take a Nigerian number (server nigerianPhone). */
+function badNumberText(via) {
+  const field = $('auth-input');
+  const typed = (authMode === 'otp' ? '' : (field && field.value)) || pendingPhone;
+  if (via !== 'org' && looksForeign(typed)) {
+    return via === 'call'
+      ? T('auth.err.foreign-call', 'Calls only work with a Nigerian number. Choose WhatsApp or Telegram instead.')
+      : T('auth.err.foreign-phone', 'A number from outside Nigeria works only if it is on our list. If yours is, check every digit, including the country code (e.g. +1).');
+  }
+  return errorText('invalid_phone');
+}
 /* The client's own sentence first for every auth code. For the rest (the report
    refusals) the server's hint can carry detail — a distance, a limit — so it
    still leads in English; in any other language our translated sentence beats
    an English hint. */
-const explain = (body) => {
+const explain = (body, via) => {
   const code = body && body.error;
+  if (code === 'invalid_phone') return badNumberText(via);
   if (AUTH_ERRORS[code]) return errorText(code);
   const own = errorText(code);
   const lang = (window.HawkeyeI18n && window.HawkeyeI18n.current) || chosenLang() || 'en';
@@ -791,7 +812,7 @@ function paintAuthStep() {
   vis('otp-phone', false);
 
   // The field and its label move with the step: a label still reading
-  // "Nigerian Mobile Number" over an input that wants a code describes the
+  // "Mobile Number" over an input that wants a code describes the
   // wrong input, and it is the one thing the reader reads before typing.
   const input = $('auth-input');
   const code = m === 'otp';
@@ -802,9 +823,9 @@ function paintAuthStep() {
   }
   // keyedText, not textContent: the label and #pw-link carry their own
   // data-i18n, and menu.js sweeps apply() over the page on every language
-  // change — which put "Nigerian Mobile Number" back over the code field.
+  // change — which put "Mobile Number" back over the code field.
   if ($('auth-input-label') && asks) {
-    keyedText($('auth-input-label'), code ? 'observe.enter-otp' : 'observe.nigerian-mobile-number', code ? 'Enter OTP' : 'Nigerian Mobile Number');
+    keyedText($('auth-input-label'), code ? 'observe.enter-otp' : 'observe.mobile-number', code ? 'Enter OTP' : 'Mobile Number');
   }
   if ($('auth-why')) $('auth-why').textContent = T('auth.no-password-yet', 'This account has no password yet. Sign in with a code and set one now.');
   // keyedText too (ONB-21): painted before the bundle landed, textContent stayed
@@ -1033,7 +1054,7 @@ async function orgSignUp(phone) {
   });
   if (status !== 200) {
     const m = ORG_ERRORS[body && body.error];
-    return void authErr(m ? T(m[0], m[1]) : explain(body || {}));
+    return void authErr(m ? T(m[0], m[1]) : explain(body || {}, 'org'));
   }
   pendingPhone = phone;
   $('ref-input').value = '';
@@ -2191,7 +2212,7 @@ async function startCallSend(phone) {
     return void authErr(T('auth.call-unavailable', 'Missed-call sign-up is not available right now. Choose Telegram or WhatsApp instead.'));
   }
   if (status === 429) return void authErr(T('auth.wa-too-many-free', 'Too many tries for this number. Wait an hour, or use Telegram instead.'));
-  if (status !== 200) return void authErr(explain(body));
+  if (status !== 200) return void authErr(explain(body, 'call'));
   pendingPhone = phone;
   pendingChannel = 'call';
   authMode = 'call';

@@ -46,6 +46,7 @@ import { BASE, BRAND, api } from '@/lib/api';
 import { askCallPermission, placeCall } from '@/lib/call-phone';
 import { ORG_ERROR_KEYS, authT, codeKind, looksLikeOrgCode, typedOrgCode } from '@/lib/auth-copy';
 import { typedInviteCode } from '@/lib/invite-parse';
+import { looksForeign } from '@/lib/foreign-number';
 import { clearInviteUnit, pendingInviteCode, takeInviteUnit } from '@/lib/pending-invite';
 import { useUi } from '@/lib/theme';
 import { t as i18nT } from '@/lib/i18n';
@@ -286,6 +287,11 @@ export default function SignIn() {
     const sub = Keyboard.addListener('keyboardDidShow', () => setTimeout(keepInView, 60));
     return () => sub.remove();
   }, [keepInView]);
+  // The number box is at the top of the sign-up form: with the keyboard up the
+  // form may be scrolled past it, so an error there would still go unseen.
+  useEffect(() => {
+    if (line && step === 'request') scrollRef.current?.scrollTo({ y: 0, animated: true });
+  }, [line, step]);
   /**
    * The server CREATED this observer on the verify just made (/verify's isNew).
    * Only an explicit `true`: an older server sends nothing, and an existing
@@ -426,6 +432,12 @@ export default function SignIn() {
     fetch(`${BASE}/api/health`).catch(() => {});
   }, []);
 
+  /** Why the number was refused. A missed call can only prove a Nigerian number. */
+  const badNumber = (via?: Channel) =>
+    !looksForeign(phone) ? i18nT('n.auth.wa-invalid-phone')
+    : via === 'call' ? i18nT('auth.err.foreign-call')
+    : i18nT('auth.err.foreign-phone');
+
   const sentLine = (r: RegisterResult) => {
     if (r.devOtp) return i18nT('n.app.sign-in.dev-mode-your-code-is', { v0: r.devOtp });
     if (r.viaWhatsapp) return i18nT('n.app.sign-in.code-sent-on-whatsapp-to', { v0: phone });
@@ -482,7 +494,7 @@ export default function SignIn() {
           setStep('request');
           setLine(
             r.error === 'invalid_phone'
-              ? i18nT('n.auth.wa-invalid-phone')
+              ? badNumber(via)
               : r.error === 'too_many_requests'
                 ? i18nT('n.app.sign-in.too-many-code-requests')
                 : r.error === 'sms_send_failed'
@@ -676,7 +688,7 @@ export default function SignIn() {
       }
       setLine(
         r.error === 'too_many_requests' ? i18nT('auth.wa-too-many-free')
-        : r.error === 'invalid_phone' ? i18nT('n.auth.wa-invalid-phone')
+        : r.error === 'invalid_phone' ? badNumber('call')
         : (r.hint ?? i18nT('n.app.sign-in.server-busy-try-again')),
       );
     } catch {
@@ -750,7 +762,7 @@ export default function SignIn() {
       if (r.error === 'too_many_requests') setWaLimited(true);
       setLine(
         r.error === 'too_many_requests' ? (waPaid ? i18nT('n.auth.wa-too-many') : i18nT('auth.wa-too-many-free'))
-        : r.error === 'invalid_phone' ? i18nT('n.auth.wa-invalid-phone')
+        : r.error === 'invalid_phone' ? badNumber('whatsapp')
         // The server's trouble, not the number's — same fallback as send() (ONB-16).
         : i18nT('n.app.sign-in.server-busy-try-again'),
       );
@@ -1043,7 +1055,7 @@ export default function SignIn() {
       }
       setLine(
         r.error === 'invalid_phone'
-          ? i18nT('n.auth.wa-invalid-phone')
+          ? badNumber()
           // The server's wrong_password / too_many_attempts hints are ENGLISH
           // (walkthrough #2): the same sentences, in the reader's language —
           // the web's keys, so both clients say it the same way.
@@ -1215,6 +1227,17 @@ export default function SignIn() {
     : i18nT('n.auth.wa-waiting');
   const waCalm = waWait === 'waiting' || waWait === 'verified';
 
+  /**
+   * THE FORM'S ERROR, UNDER THE FIELD IT IS ABOUT. It was the last line of the
+   * whole form, below "Try a practice run", where the keyboard hid it: a guest
+   * whose number was refused saw nothing happen and waited for a code
+   * (2026-12-23). Typing clears it. Twin of app/app.js authErr().
+   */
+  const errorLine = line ? (
+    <Text className="pt-2 text-sm text-bad-ink" accessibilityRole="alert" accessibilityLiveRegion="polite">{line}</Text>
+  ) : null;
+  const typePhone = (v: string) => { setPhone(v); setLine(null); };
+
   return (
     <SafeAreaView className="flex-1 bg-surface">
       <KeyboardAvoidingView
@@ -1304,19 +1327,20 @@ export default function SignIn() {
                 keyboardType="phone-pad"
                 autoFocus
                 value={phone}
-                onChangeText={setPhone}
+                onChangeText={typePhone}
                 editable={!busy}
               />
               <View className="pt-3">
                 <PasswordField
                   placeholder={i18nT('common.password')}
                   value={password}
-                  onChangeText={setPasswordText}
+                  onChangeText={(v) => { setPasswordText(v); setLine(null); }}
                   editable={!busy}
                   onSubmitEditing={onPasswordLogin}
                   textContentType="password"
                 />
               </View>
+              {errorLine}
               {/* The discoverability half of the fix: enabling the button is no
                   use to someone who never thinks to tap it on an empty field. */}
               <Text className="pt-2 text-xs text-muted">
@@ -1385,9 +1409,10 @@ export default function SignIn() {
                 keyboardType="phone-pad"
                 autoFocus={phone.trim().length === 0}
                 value={phone}
-                onChangeText={setPhone}
+                onChangeText={typePhone}
                 editable={!busy}
               />
+              {errorLine}
               {/* No channel with an organisation code: nothing is sent. */}
               <View
                 className="flex-row flex-wrap gap-2 pt-3"
@@ -1980,7 +2005,9 @@ export default function SignIn() {
             </>
           )}
 
-          {step !== 'otp' && line ? (
+          {/* The code step prints it under its title; the two form steps under
+              the field it is about (errorLine). */}
+          {step !== 'otp' && step !== 'request' && step !== 'password' && line ? (
             <Text className="pt-3 text-sm text-warn-ink">{line}</Text>
           ) : null}
           {tgLink && step !== 'otp' ? (

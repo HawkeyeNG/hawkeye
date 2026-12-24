@@ -89,13 +89,25 @@ for (const u of all) { const k = u.pu_code.slice(0, 2); if (!byState.has(k)) byS
 let seed = 20261010;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
 
+// Whether a unit's point is believed does not depend on where the observer
+// stands, so it is asked once per unit and not once per fix.
+const judged = new Map();
+function judge(u) {
+  let j = judged.get(u.pu_code);
+  if (!j) {
+    const pin = u.lat != null ? trustedPin(db, u) : null;
+    judged.set(u.pu_code, j = { pin, near: trustedPin(db, u) ?? trustedCrowd(db, u), tier: publicUnit(db, u).locationTier });
+  }
+  return j;
+}
+
 function reference(units, lat, lng, radius) {
   const reg = units.map((u) => {
-    const p = trustedPin(db, u) ?? trustedCrowd(db, u);
-    return p ? { code: u.pu_code, d: Math.round(haversineM(lat, lng, p.lat, p.lng)), tier: publicUnit(db, u).locationTier } : null;
+    const { near: p, tier } = judge(u);
+    return p ? { code: u.pu_code, d: Math.round(haversineM(lat, lng, p.lat, p.lng)), tier } : null;
   }).filter((u) => u && u.d <= REGISTER_RADIUS_M).sort((a, b) => a.d - b.d).slice(0, REGISTER_MAX_ROWS);
   const map = units.map((u) => {
-    const pin = u.lat != null ? trustedPin(db, u) : null;
+    const { pin } = judge(u);
     const la = pin ? pin.lat : u.approx_lat, ln = pin ? pin.lng : u.approx_lng;
     if (la == null || ln == null) return null;
     return { code: u.pu_code, d: Math.round(haversineM(lat, lng, la, ln)),

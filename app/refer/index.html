@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hawkeye — Refer Observers</title>
+  <link rel="canonical" href="https://hawkeye.com.ng/refer.html">
+  <!-- /refer is the address printed on the ad. This folder makes it work without a
+       server route (as app/open/ does); the page itself is refer.html. The query
+       string goes along, so an ad click's gclid still reaches menu.js. -->
+  <script>location.replace('/refer.html' + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0;url=/refer.html"></noscript>
+</head>
+<body><p><a href="/refer.html">Hawkeye — Refer Observers</a></p></body>
+</html>

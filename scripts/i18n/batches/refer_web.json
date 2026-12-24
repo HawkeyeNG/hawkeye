@@ -1,0 +1,194 @@
+{
+ "refer.page-title": {
+  "en": "Hawkeye — Refer Observers",
+  "ha": "Hawkeye — Gayyato Masu Lura",
+  "ig": "Hawkeye — Kpọta Ndị Na-ekiri Ihe",
+  "yo": "Hawkeye — Pe Àwọn Olùwòran Wá"
+ },
+ "refer.kicker": {
+  "en": "Refer observers",
+  "ha": "Gayyato masu lura",
+  "ig": "Kpọta ndị na-ekiri ihe",
+  "yo": "Pe àwọn olùwòran wá"
+ },
+ "refer.title": {
+  "en": "Bring 10 observers. Get ₦5,000.",
+  "ha": "Kawo masu lura 10. Sami ₦5,000.",
+  "ig": "Kpọta ndị na-ekiri ihe 10. Nweta ₦5,000.",
+  "yo": "Mú olùwòran 10 wá. Gba ₦5,000."
+ },
+ "refer.lede": {
+  "en": "We pay ₦500 for each person you invite who sends their polling unit's result sheet on 16 January 2027, once at least 10 of them do.",
+  "ha": "Muna biyan ₦500 kan kowane mutum da ka gayyata wanda ya aika da takardar sakamakon rukunin zaɓensa a ranar 16 ga Janairu 2027, da zarar aƙalla 10 daga cikinsu sun yi haka.",
+  "ig": "Anyị na-akwụ ₦500 maka onye ọ bụla ị kpọrọ nke zitere mpempe akwụkwọ nsonaazụ nke ngalaba ntuli aka ya na 16 Jenụwarị 2027, ozugbo opekata mpe mmadụ 10 n'ime ha mere ya.",
+  "yo": "A ń san ₦500 fún ẹnì kọ̀ọ̀kan tí o pè tó fi ìwé àbájáde ẹ̀ka ìdìbò rẹ̀ ránṣẹ́ ní 16 Oṣù Ṣẹ́rẹ́ 2027, nígbà tí ó kéré tán 10 nínú wọn bá ti ṣe bẹ́ẹ̀."
+ },
+ "refer.cta": {
+  "en": "Get your invite link",
+  "ha": "Sami hanyar gayyatarka",
+  "ig": "Nweta njikọ ọkpụkpọ gị",
+  "yo": "Gba ọ̀nà ìpè rẹ"
+ },
+ "refer.cta-note": {
+  "en": "Your link and code are in My Profile, under Invite.",
+  "ha": "Hanyarka da lambarka suna cikin Bayanaina, ƙarƙashin Gayyata.",
+  "ig": "Njikọ na koodu gị dị na Profaịlụ M, n'okpuru Kpọọ.",
+  "yo": "Ọ̀nà àti kóòdù rẹ wà nínú Àkọọ́lẹ̀ Mi, lábẹ́ Pè."
+ },
+ "refer.s1-h": {
+  "en": "Share your invite",
+  "ha": "Raba gayyatarka",
+  "ig": "Kesaa ọkpụkpọ gị",
+  "yo": "Pín ìpè rẹ"
+ },
+ "refer.s1-p": {
+  "en": "Open My Profile and share your link or code.",
+  "ha": "Buɗe Bayanaina ka raba hanyarka ko lambarka.",
+  "ig": "Mepee Profaịlụ M kesaa njikọ ma ọ bụ koodu gị.",
+  "yo": "Ṣí Àkọọ́lẹ̀ Mi kí o sì pín ọ̀nà tàbí kóòdù rẹ."
+ },
+ "refer.s2-h": {
+  "en": "They stay for the count",
+  "ha": "Su tsaya domin ƙidaya",
+  "ig": "Ha nọrọ maka ọgụgụ",
+  "yo": "Wọ́n dúró fún ìkà"
+ },
+ "refer.s2-p": {
+  "en": "On 16 January, they photograph the result sheet at their own polling unit.",
+  "ha": "A ranar 16 ga Janairu, su ɗauki hoton takardar sakamako a rukunin zaɓensu.",
+  "ig": "Na 16 Jenụwarị, ha see foto mpempe akwụkwọ nsonaazụ na ngalaba ntuli aka nke ha.",
+  "yo": "Ní 16 Oṣù Ṣẹ́rẹ́, wọ́n ya fọ́tò ìwé àbájáde ní ẹ̀ka ìdìbò tiwọn."
+ },
+ "refer.s3-h": {
+  "en": "We check, then pay",
+  "ha": "Mu duba, sannan mu biya",
+  "ig": "Anyị enyocha, wee kwụọ",
+  "yo": "A ṣàyẹ̀wò, lẹ́yìn náà a san owó"
+ },
+ "refer.s3-p": {
+  "en": "We pay you once, by bank transfer, after the election.",
+  "ha": "Za mu biya ka sau ɗaya, ta tura kuɗi zuwa banki, bayan zaɓe.",
+  "ig": "Anyị ga-akwụ gị otu ugboro, site na mbufe ego n'ụlọ akụ, mgbe ntuli aka gachara.",
+  "yo": "A ó san owó fún ọ lẹ́ẹ̀kan, nípasẹ̀ ìfowóránṣẹ́ sí báńkì, lẹ́yìn ìdìbò."
+ },
+ "refer.pay-h": {
+  "en": "What you get",
+  "ha": "Abin da za ka samu",
+  "ig": "Ihe ị ga-enweta",
+  "yo": "Ohun tí o máa gbà"
+ },
+ "refer.col-people": {
+  "en": "People who qualify",
+  "ha": "Mutanen da suka cancanta",
+  "ig": "Ndị ruru eru",
+  "yo": "Àwọn tí ó yẹ"
+ },
+ "refer.col-pay": {
+  "en": "We pay",
+  "ha": "Za mu biya",
+  "ig": "Anyị ga-akwụ",
+  "yo": "A ó san"
+ },
+ "refer.row-few": {
+  "en": "Fewer than 10",
+  "ha": "Ƙasa da 10",
+  "ig": "Ihe na-erughị 10",
+  "yo": "Tí kò tó 10"
+ },
+ "refer.row-none": {
+  "en": "No payment",
+  "ha": "Babu biya",
+  "ig": "Enweghị ịkwụ ụgwọ",
+  "yo": "Kò sí owó"
+ },
+ "refer.unit-note": {
+  "en": "No more than 3 people qualify for you at the same polling unit. If 5 of your people send a result from one unit, we pay for 3.",
+  "ha": "Mafi yawan mutanen da za su cancanta a gare ka a rukunin zaɓe ɗaya su ne 3. Idan mutanenka 5 suka aika da sakamako daga rukuni ɗaya, za mu biya kuɗin mutane 3.",
+  "ig": "Ọ dịghị ihe karịrị mmadụ 3 ga-eru eru maka gị n'otu ngalaba ntuli aka. Ọ bụrụ na mmadụ 5 n'ime ndị gị ezite nsonaazụ site n'otu ngalaba, anyị ga-akwụ maka mmadụ 3.",
+  "yo": "Kò ju ènìyàn 3 lọ tí yóò yẹ fún ọ ní ẹ̀ka ìdìbò kan náà. Bí 5 nínú àwọn ènìyàn rẹ bá fi àbájáde ránṣẹ́ láti ẹ̀ka kan, a ó san owó ènìyàn 3."
+ },
+ "refer.profile-note": {
+  "en": "My Profile shows how many of your people signed up and sent a result. It does not apply the limit of 3, so we may pay for fewer.",
+  "ha": "Bayanaina na nuna yawan mutanenka da suka yi rijista da waɗanda suka aika da sakamako. Ba ya amfani da iyakar 3, don haka adadin da za mu biya na iya zama ƙasa da haka.",
+  "ig": "Profaịlụ M na-egosi ole ndị gị debanyere aha na ole zitere nsonaazụ. Ọ naghị etinye oke nke 3, ya mere ọnụọgụ anyị ga-akwụ ụgwọ nwere ike ịdị obere karịa.",
+  "yo": "Àkọọ́lẹ̀ Mi ń fi iye àwọn ènìyàn rẹ tí ó forúkọ sílẹ̀ àti iye tí ó fi àbájáde ránṣẹ́ hàn. Kì í lo ààlà 3 náà, nítorí náà iye tí a ó san owó fún lè dín kù."
+ },
+ "refer.rules-h": {
+  "en": "The rules",
+  "ha": "Dokoki",
+  "ig": "Iwu",
+  "yo": "Àwọn òfin"
+ },
+ "refer.r1": {
+  "en": "A person qualifies when they create a new Hawkeye account with your link or code, then send a result sheet from their polling unit on 16 January 2027 that Hawkeye accepts.",
+  "ha": "Mutum yana cancanta idan ya buɗe sabon asusun Hawkeye da hanyarka ko lambarka, sannan ya aika da takardar sakamako daga rukunin zaɓensa a ranar 16 ga Janairu 2027 wadda Hawkeye ta karɓa.",
+  "ig": "Mmadụ na-eru eru mgbe o ji njikọ ma ọ bụ koodu gị mepee akaụntụ Hawkeye ọhụrụ, wee zite mpempe akwụkwọ nsonaazụ site na ngalaba ntuli aka ya na 16 Jenụwarị 2027 nke Hawkeye nabatara.",
+  "yo": "Ènìyàn yẹ nígbà tí ó bá fi ọ̀nà tàbí kóòdù rẹ ṣí àkáǹtì Hawkeye tuntun, tí ó sì fi ìwé àbájáde ránṣẹ́ láti ẹ̀ka ìdìbò rẹ̀ ní 16 Oṣù Ṣẹ́rẹ́ 2027 tí Hawkeye sì gbà á."
+ },
+ "refer.r2": {
+  "en": "Signing up alone is not enough. Practice reports and incident reports do not qualify.",
+  "ha": "Yin rijista kaɗai bai isa ba. Rahotannin atisaye da rahotannin lamurra ba su cancanta ba.",
+  "ig": "Naanị ịdebanye aha ezughị. Akụkọ omume na akụkọ ihe merenụ erughị eru.",
+  "yo": "Ìforúkọsílẹ̀ nìkan kò tó. Ìròyìn ìdánrawò àti ìròyìn ìṣẹ̀lẹ̀ kò yẹ."
+ },
+ "refer.r3": {
+  "en": "Each person qualifies once, however many results they send. One phone is one person.",
+  "ha": "Kowane mutum yana cancanta sau ɗaya ne, komai yawan sakamakon da ya aika. Waya ɗaya mutum ɗaya ce.",
+  "ig": "Onye ọ bụla na-eru eru naanị otu ugboro, n'agbanyeghị ole nsonaazụ o zitere. A na-agụ otu ekwentị dị ka otu onye.",
+  "yo": "Ẹnì kọ̀ọ̀kan yẹ lẹ́ẹ̀kan ṣoṣo, iye àbájáde yòówù kí ó fi ránṣẹ́. Fóònù kan jẹ́ ènìyàn kan."
+ },
+ "refer.r4": {
+  "en": "No more than 3 people qualify for you at the same polling unit. This limit is yours alone: people invited by someone else are not part of it.",
+  "ha": "Mafi yawan mutanen da za su cancanta a gare ka a rukunin zaɓe ɗaya su ne 3. Wannan iyaka taka ce kai kaɗai: mutanen da wani ya gayyata ba sa cikinta.",
+  "ig": "Ọ dịghị ihe karịrị mmadụ 3 ga-eru eru maka gị n'otu ngalaba ntuli aka. Oke a bụ nke gị naanị: a naghị agụnye ndị onye ọzọ kpọrọ.",
+  "yo": "Kò ju ènìyàn 3 lọ tí yóò yẹ fún ọ ní ẹ̀ka ìdìbò kan náà. Ààlà yìí jẹ́ tìrẹ nìkan: a kì í ka àwọn tí ẹlòmíràn pè mọ́ ọn."
+ },
+ "refer.r5": {
+  "en": "We pay ₦500 for each person who qualifies, once at least 10 do. With fewer than 10, there is no payment.",
+  "ha": "Muna biyan ₦500 kan kowane mutum da ya cancanta, da zarar aƙalla 10 sun cancanta. Idan ba su kai 10 ba, babu biya.",
+  "ig": "Anyị na-akwụ ₦500 maka onye ọ bụla ruru eru, ozugbo opekata mpe mmadụ 10 ruru eru. Ọ bụrụ na ha erughị mmadụ 10, enweghị ịkwụ ụgwọ.",
+  "yo": "A ń san ₦500 fún ẹnì kọ̀ọ̀kan tí ó yẹ, nígbà tí ó kéré tán 10 bá ti yẹ. Bí wọn kò bá tó 10, kò sí owó."
+ },
+ "refer.r6": {
+  "en": "The payment never depends on who wins, on the figures, or on whether a sheet matches any other.",
+  "ha": "Biyan ba ya taɓa dogara ga wanda ya ci zaɓe, ko ga alkaluma, ko ga ko takarda ta yi daidai da wata.",
+  "ig": "Ịkwụ ụgwọ anaghị adabere ma ọlị n'onye meriri, n'ọnụọgụ dị na ya, ma ọ bụ ma mpempe akwụkwọ ọ dakọtara na nke ọzọ.",
+  "yo": "Owó náà kì í dá lórí ẹni tí ó borí, lórí nọ́ńbà, tàbí lórí bóyá ìwé kan bá òmíràn mu."
+ },
+ "refer.r7": {
+  "en": "We do not pay for false or copied reports. We may ask you for more information before we pay.",
+  "ha": "Ba ma biyan kuɗin rahoton ƙarya ko na kwafi. Muna iya neman ƙarin bayani daga gare ka kafin mu biya.",
+  "ig": "Anyị anaghị akwụ ụgwọ maka akụkọ ụgha ma ọ bụ nke e depụtaghachiri. Anyị nwere ike ịjụ gị ozi ndị ọzọ tupu anyị akwụọ.",
+  "yo": "A kì í san owó fún ìròyìn èké tàbí èyí tí a dà kọ. A lè béèrè àlàyé síi lọ́wọ́ rẹ kí a tó san owó."
+ },
+ "refer.r8": {
+  "en": "We pay once, by bank transfer, after the election, when we have checked who sent a result.",
+  "ha": "Muna biya sau ɗaya, ta tura kuɗi zuwa banki, bayan zaɓe, idan mun gama duba wanda ya aika da sakamako.",
+  "ig": "Anyị na-akwụ otu ugboro, site na mbufe ego n'ụlọ akụ, mgbe ntuli aka gachara, ozugbo anyị nyochachara ndị zitere nsonaazụ.",
+  "yo": "A máa san owó lẹ́ẹ̀kan, nípasẹ̀ ìfowóránṣẹ́ sí báńkì, lẹ́yìn ìdìbò, nígbà tí a bá ti ṣàyẹ̀wò ẹni tí ó fi àbájáde ránṣẹ́."
+ },
+ "refer.r9": {
+  "en": "We will write to you in the Hawkeye app to ask which account to pay. We will never ask for your PIN, password or card number.",
+  "ha": "Za mu rubuto maka a manhajar Hawkeye don tambayar asusun da za mu tura kuɗin. Ba za mu taɓa tambayar PIN ɗinka, kalmar sirrinka ko lambar katinka ba.",
+  "ig": "Anyị ga-edegara gị ozi n'ime ngwa Hawkeye ịjụ akaụntụ anyị ga-akwụ ụgwọ na ya. Anyị agaghị ajụ gị PIN gị, paswọọdụ gị ma ọ bụ nọmba kaadị gị ma ọlị.",
+  "yo": "A ó kọ̀wé sí ọ nínú áàpù Hawkeye láti béèrè àkáǹtì tí a ó san owó sí. A kò ní béèrè PIN rẹ, ọ̀rọ̀ aṣínà rẹ tàbí nọ́ńbà káàdì rẹ láé."
+ },
+ "refer.r10": {
+  "en": "The Hawkeye team cannot take part.",
+  "ha": "Ma'aikatan Hawkeye ba za su iya shiga ba.",
+  "ig": "Ndị otu Hawkeye enweghị ike isonye.",
+  "yo": "Ẹgbẹ́ Hawkeye kò lè kópa."
+ },
+ "refer.r11": {
+  "en": "We may close this offer to new invites. If we do, we will say so here first, and people who joined with your link or code before then can still qualify.",
+  "ha": "Muna iya rufe wannan tayin ga sababbin gayyata. Idan muka yi haka, za mu fara sanarwa a nan, kuma mutanen da suka shiga da hanyarka ko lambarka kafin lokacin har yanzu suna iya cancanta.",
+  "ig": "Anyị nwere ike imechi onyinye a nye ọkpụkpọ ọhụrụ. Ọ bụrụ na anyị emee ya, anyị ga-ebu ụzọ kwuo ya ebe a, ndị jiri njikọ ma ọ bụ koodu gị debanye aha tupu mgbe ahụ ka nwekwara ike iru eru.",
+  "yo": "A lè ti ìfilọ̀ yìí pa fún ìpè tuntun. Bí a bá ṣe bẹ́ẹ̀, a ó kọ́kọ́ sọ ọ́ níbí, àwọn tí ó sì fi ọ̀nà tàbí kóòdù rẹ forúkọ sílẹ̀ kí ó tó di ìgbà náà ṣì lè yẹ."
+ },
+ "refer.r12": {
+  "en": "This offer is from IniXien Hope Initiative, the nonprofit that runs Hawkeye. Questions: <a href=\"mailto:info@hawkeye.com.ng\">info@hawkeye.com.ng</a>",
+  "ha": "Wannan tayin na IniXien Hope Initiative ne, ƙungiyar da ba ta neman riba wadda ke gudanar da Hawkeye. Tambayoyi: <a href=\"mailto:info@hawkeye.com.ng\">info@hawkeye.com.ng</a>",
+  "ig": "Onyinye a sitere na IniXien Hope Initiative, òtù na-anaghị achọ uru nke na-elekọta Hawkeye. Ajụjụ: <a href=\"mailto:info@hawkeye.com.ng\">info@hawkeye.com.ng</a>",
+  "yo": "Ìfilọ̀ yìí wá láti ọ̀dọ̀ IniXien Hope Initiative, àjọ tí kì í ṣe fún èrè tí ó ń darí Hawkeye. Ìbéèrè: <a href=\"mailto:info@hawkeye.com.ng\">info@hawkeye.com.ng</a>"
+ }
+}

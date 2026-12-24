@@ -63,6 +63,7 @@ export const WEB = [
   { id: 'about', area: 'Learn & about', title: 'About & contact', path: '/about.html', auth: 'out' },
   { id: 'support', area: 'Learn & about', title: 'Support Hawkeye', path: '/support.html', auth: 'out' },
   { id: 'stay', area: 'Learn & about', title: 'Stay for the count', path: '/stay.html', auth: 'out', lite: false },
+  { id: 'refer', area: 'Learn & about', title: 'Refer observers (the rules)', path: '/refer.html', auth: 'out', lite: false },
   { id: 'captain-guide', area: 'Learn & about', title: 'Captain guide', path: '/captain-guide.html', auth: 'out' },
   { id: 'press', area: 'Learn & about', title: 'Press kit', path: '/press.html', auth: 'out', lite: false },
   { id: 'privacy', area: 'Learn & about', title: 'Privacy', path: '/privacy.html', auth: 'out' },

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00482b">
+  <meta name="description" content="Invite observers to Hawkeye and get ₦500 for each one who sends a result sheet on 16 January 2027. Paid from 10 observers, at most 3 for each polling unit. The full rules.">
+  <title data-i18n="refer.page-title">Hawkeye — Refer Observers</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=101">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>/*hk-theme-init*/(function(){try{var t=localStorage.getItem("hawkeye_theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+  <link rel="stylesheet" href="styles.css?v=202">
+  <script src="native.js?v=129"></script>
+  <script src="/monitor.js?v=6" defer></script>
+  <style>
+    /* The rules of the referral offer. Page-scoped: nothing here reaches
+       another page. Same green and gold as stay.html. */
+    .rf { --rf-gold: #f5b301; --rf-deep: #00331e; padding-top: 14px; padding-bottom: 28px; line-height: 1.5; }
+    .rf p { margin: 0; }
+    .rf h2 { font-size: 1.12rem; margin: 30px 0 12px; }
+    .rf-hero { color: #fff; border-radius: 20px; padding: 20px clamp(18px, 4vw, 30px) 22px; background: linear-gradient(165deg, #004225 0%, var(--rf-deep) 100%); }
+    :root[data-theme="dark"] .rf-hero { box-shadow: inset 0 0 0 1px rgba(245, 179, 1, .22); }
+    .rf .rf-h1 { font-weight: 700; letter-spacing: -.02em; color: #fff; font-family: var(--display); font-size: clamp(1.8rem, 7.4vw, 3rem); line-height: 1.08; text-wrap: balance; }
+    .rf .rf-lede { margin-top: 10px; color: #d6e9de; font-size: clamp(.98rem, 2.6vw, 1.08rem); max-width: 38em; }
+    .rf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 16px; padding: 10px 18px; border-radius: 12px; background: var(--rf-gold); color: var(--rf-deep); font-weight: 700; text-decoration: none; }
+    .rf-btn:hover { filter: brightness(1.07); }
+    .rf-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .rf .rf-cta-note { margin-top: 8px; color: #d6e9de; font-size: .86rem; }
+    .rf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .rf-steps li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-content: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+    .rf-num { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: #004225; color: var(--rf-gold); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .rf-steps h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+    .rf-steps p { color: var(--muted); font-size: .9rem; }
+    @media (min-width: 700px) { .rf-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rf-steps li { grid-template-columns: 1fr; } .rf-num { grid-row: auto; margin-bottom: 6px; } }
+    .rf-pay { width: 100%; max-width: 30rem; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .rf-pay th, .rf-pay td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+    .rf-pay th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+    .rf-pay td:last-child { font-weight: 700; }
+    .rf .rf-note { margin-top: 10px; color: var(--muted); font-size: .9rem; max-width: 44em; }
+    .rf-rules { margin: 0; padding-left: 1.5rem; max-width: 46em; }
+    .rf-rules li { margin-bottom: 9px; padding-left: 4px; }
+    .rf-rules li::marker { font-weight: 700; color: var(--muted); }
+  </style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hawkeye">
+  <meta property="og:title" content="Hawkeye — Refer Observers">
+  <meta property="og:description" content="₦500 for each observer you refer, paid from 10, at most 3 for each polling unit. The full rules.">
+  <meta property="og:url" content="https://hawkeye.com.ng/refer">
+  <meta property="og:image" content="https://hawkeye.com.ng/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- No authgate.js: ads point here, so a signed-out reader must see the rules. -->
+</head>
+<body>
+  <header class="gov-header">
+    <div class="wrap brand-row">
+      <a class="brand" href="index.html"><span class="crest" aria-hidden="true"><img src="logo.svg?v=101" alt="" width="30" height="30" style="display:block" /></span>
+        <div class="brand-text"><strong>HAWKEYE</strong><span data-i18n="common.independent-election-results-monitor">Independent Election Results Monitor</span></div></a>
+      <button data-i18n-attr="aria-label:common.menu" class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="const m=document.getElementById('menu-panel');const o=m.hidden;m.hidden=!o;this.setAttribute('aria-expanded',String(o));">☰</button>
+      <nav id="menu-panel" class="menu-panel" hidden>
+        <a data-i18n="common.report-a-result" href="observe.html">Report a Result</a>
+        <a data-i18n="common.report-a-collation-result" href="collation.html">Report a Collation Result</a>
+        <a data-i18n="common.leaderboard" href="results.html">Leaderboard</a>
+        <a data-i18n="common.public-reports-log" href="dashboard.html">Public Reports Log</a>
+        <a data-i18n="common.verify-the-ledger" href="ledger.html">Verify the Ledger</a>
+        <a data-i18n="common.election-integrity" href="integrity.html">Election Integrity</a>
+        <a data-i18n="common.public-docket" href="docket.html">Public Docket</a>
+        <a data-i18n="common.map-a-polling-unit" href="map-unit.html">Map a Polling Unit</a>
+        <a data-i18n="common.report-an-incident" href="incidents.html">Report an Incident</a>
+        <a data-i18n="common.2027-candidates" href="candidates.html">2027 Candidates</a>
+        <a data-i18n="common.political-data" href="political.html">Political Data</a>
+        <a data-i18n="common.how-hawkeye-works" href="how.html">How Hawkeye Works</a>
+        <a data-i18n="common.observer-guide" href="guide.html">Observer Guide</a>
+        <a href="faq.html">FAQ</a>
+        <a data-i18n="common.about-contact" href="about.html">About &amp; Contact</a>
+        <a data-i18n="common.privacy-data" href="privacy.html">Privacy &amp; Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap rf">
+    <!-- menu.js moves the h1 into the header bar; the big headline is the hero's own. -->
+    <h1 data-i18n="refer.kicker" hidden>Refer observers</h1>
+    <section class="rf-hero">
+      <p data-i18n="refer.title" class="rf-h1" role="heading" aria-level="1">Bring 10 observers. Get ₦5,000.</p>
+      <p data-i18n="refer.lede" class="rf-lede">We pay ₦500 for each person you invite who sends their polling unit's result sheet on 16 January 2027, once at least 10 of them do.</p>
+      <a data-i18n="refer.cta" class="rf-btn" href="profile.html">Get your invite link</a>
+      <p data-i18n="refer.cta-note" class="rf-cta-note">Your link and code are in My Profile, under Invite.</p>
+    </section>
+
+    <h2 data-i18n="index.how-it-works-kicker">How it works</h2>
+    <ol class="rf-steps">
+      <li><span class="rf-num" aria-hidden="true">1</span><h3 data-i18n="refer.s1-h">Share your invite</h3><p data-i18n="refer.s1-p">Open My Profile and share your link or code.</p></li>
+      <li><span class="rf-num" aria-hidden="true">2</span><h3 data-i18n="refer.s2-h">They stay for the count</h3><p data-i18n="refer.s2-p">On 16 January, they photograph the result sheet at their own polling unit.</p></li>
+      <li><span class="rf-num" aria-hidden="true">3</span><h3 data-i18n="refer.s3-h">We check, then pay</h3><p data-i18n="refer.s3-p">We pay you once, by bank transfer, after the election.</p></li>
+    </ol>
+
+    <h2 data-i18n="refer.pay-h">What you get</h2>
+    <table class="rf-pay">
+      <thead><tr><th data-i18n="refer.col-people" scope="col">People who qualify</th><th data-i18n="refer.col-pay" scope="col">We pay</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="refer.row-few">Fewer than 10</td><td data-i18n="refer.row-none">No payment</td></tr>
+        <tr><td>10</td><td>₦5,000</td></tr>
+        <tr><td>15</td><td>₦7,500</td></tr>
+        <tr><td>20</td><td>₦10,000</td></tr>
+        <tr><td>30</td><td>₦15,000</td></tr>
+      </tbody>
+    </table>
+    <p data-i18n="refer.unit-note" class="rf-note">No more than 3 people qualify for you at the same polling unit. If 5 of your people send a result from one unit, we pay for 3.</p>
+    <p data-i18n="refer.profile-note" class="rf-note">My Profile shows how many of your people signed up and sent a result. It does not apply the limit of 3, so we may pay for fewer.</p>
+
+    <h2 data-i18n="refer.rules-h">The rules</h2>
+    <ol class="rf-rules">
+      <li data-i18n="refer.r1">A person qualifies when they create a new Hawkeye account with your link or code, then send a result sheet from their polling unit on 16 January 2027 that Hawkeye accepts.</li>
+      <li data-i18n="refer.r2">Signing up alone is not enough. Practice reports and incident reports do not qualify.</li>
+      <li data-i18n="refer.r3">Each person qualifies once, however many results they send. One phone is one person.</li>
+      <li data-i18n="refer.r4">No more than 3 people qualify for you at the same polling unit. This limit is yours alone: people invited by someone else are not part of it.</li>
+      <li data-i18n="refer.r5">We pay ₦500 for each person who qualifies, once at least 10 do. With fewer than 10, there is no payment.</li>
+      <li data-i18n="refer.r6">The payment never depends on who wins, on the figures, or on whether a sheet matches any other.</li>
+      <li data-i18n="refer.r7">We do not pay for false or copied reports. We may ask you for more information before we pay.</li>
+      <li data-i18n="refer.r8">We pay once, by bank transfer, after the election, when we have checked who sent a result.</li>
+      <li data-i18n="refer.r9">We will write to you in the Hawkeye app to ask which account to pay. We will never ask for your PIN, password or card number.</li>
+      <li data-i18n="refer.r10">The Hawkeye team cannot take part.</li>
+      <li data-i18n="refer.r11">We may close this offer to new invites. If we do, we will say so here first, and people who joined with your link or code before then can still qualify.</li>
+      <li data-i18n-html="refer.r12">This offer is from IniXien Hope Initiative, the nonprofit that runs Hawkeye. Questions: <a href="mailto:info@hawkeye.com.ng">info@hawkeye.com.ng</a></li>
+    </ol>
+    <p data-i18n="common.the-english-version-of-this-document" class="rf-note">The English version of this document is the authoritative one. Any translation is provided for convenience; where they differ, the English version applies.</p>
+  </main>
+
+  <footer class="gov-footer"><div class="wrap">
+    <nav><a data-i18n="common.privacy-data" href="privacy.html">Privacy &amp; Data</a><a data-i18n="index.how-it-works" href="how.html">How It Works</a><a href="faq.html">FAQ</a></nav>
+    <p data-i18n="common.hawkeye-is-an-independent-transparency-initiative-2">Hawkeye is an independent transparency initiative. Official results remain INEC's.</p>
+    <p data-i18n="common.footer-nonprofit" class="copyright">Hawkeye is a free, nonpartisan programme of IniXien Hope Initiative, a not-for-profit registered with the Corporate Affairs Commission as Incorporated Trustees (IT No. 9958777) · ND12 Abubakar Kigo Road, Kaduna 800283, Nigeria · Software &copy; 2026 IniXien Ltd, licensed free of charge</p>
+  </div></footer>
+  <script src="tg.js?v=95"></script>
+  <script src="/i18n.js?v=10"></script>
+  <script src="/lang.js?v=10"></script>
+  <script src="menu.js?v=207"></script>
+  <script src="shell.js?v=4" defer></script>
+</body>
+</html>
